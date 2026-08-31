@@ -1,4 +1,14 @@
 {
+  "printWidth": 130,
+  "tabWidth": 2,
+  "useTabs": false,
+  "endOfLine": "lf",
   "singleQuote": true,
-  "trailingComma": "all"
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "semi": true,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "singleAttributePerLine": false
 }
