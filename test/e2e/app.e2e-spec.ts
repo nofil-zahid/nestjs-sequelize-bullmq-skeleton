@@ -70,11 +70,7 @@ describe('Nest Boilerplate (e2e)', () => {
     });
 
     it('/api/users (GET) should list users for admin', async () => {
-      const res = await request(app.getHttpServer())
-        .get('/api/users')
-        .set('Authorization', `Bearer ${accessToken}`)
-        .expect(200);
-
+      const res = await request(app.getHttpServer()).get('/api/users').set('Authorization', `Bearer ${accessToken}`).expect(200);
       expect(res.body.data.items.length).toBeGreaterThanOrEqual(2);
     });
 
