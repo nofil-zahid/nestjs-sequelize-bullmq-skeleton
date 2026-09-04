@@ -2,10 +2,10 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
-import { ZodValidationPipe } from '../src/common/pipes/validation.pipe';
-import { HttpExceptionFilter } from '../src/common/filters/http-exception.filter';
-import { ResponseInterceptor } from '../src/common/interceptors/response.interceptor';
+import { AppModule } from '../../src/app.module';
+import { ZodValidationPipe } from '../../src/common/pipes/validation.pipe';
+import { HttpExceptionFilter } from '../../src/common/filters/http-exception.filter';
+import { ResponseInterceptor } from '../../src/common/interceptors/response.interceptor';
 
 describe('Nest Boilerplate (e2e)', () => {
   let app: INestApplication<App>;
@@ -70,7 +70,10 @@ describe('Nest Boilerplate (e2e)', () => {
     });
 
     it('/api/users (GET) should list users for admin', async () => {
-      const res = await request(app.getHttpServer()).get('/api/users').set('Authorization', `Bearer ${accessToken}`).expect(200);
+      const res = await request(app.getHttpServer())
+        .get('/api/users')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .expect(200);
 
       expect(res.body.data.items.length).toBeGreaterThanOrEqual(2);
     });
