@@ -2,7 +2,7 @@ import eslint from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.defineConfig(
+export default tseslint.config(
   {
     ignores: ['eslint.config.mjs', 'dist/**', 'coverage/**', 'node_modules/**'],
   },
@@ -12,6 +12,7 @@ export default tseslint.defineConfig(
   ...tseslint.configs.recommendedTypeChecked,
 
   {
+    files: ['src/**/*.ts', 'test/**/*.ts'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -52,8 +53,8 @@ export default tseslint.defineConfig(
       'no-debugger': 'error',
       'no-var': 'error',
       'prefer-const': 'error',
-      'eqeqeq': ['error', 'always'],
-      'curly': ['error', 'multi-line'],
+      eqeqeq: ['error', 'always'],
+      curly: ['error', 'multi-line'],
       'object-shorthand': ['error', 'always'],
       'prefer-template': 'error',
       'no-duplicate-imports': 'error',
@@ -66,7 +67,7 @@ export default tseslint.defineConfig(
       // --------------------------------------------------
       // Complexity / maintainability
       // --------------------------------------------------
-      'complexity': ['warn', 10],
+      complexity: ['warn', 10],
       'max-depth': ['warn', 4],
       'max-nested-callbacks': ['warn', 4],
       'max-params': ['warn', 5],
