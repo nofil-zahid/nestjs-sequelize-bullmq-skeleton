@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { JobsService } from './jobs.service';
-import { DatabaseService } from '../database/database.service';
+import { JobsService } from '../../src/jobs/jobs.service';
+import { DatabaseService } from '../../src/database/database.service';
 
-describe('JobsService', () => {
+describe('JobsService (Unit)', () => {
   let jobsService: JobsService;
   let dbService: DatabaseService;
 

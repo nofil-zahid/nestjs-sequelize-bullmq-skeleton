@@ -1,12 +1,12 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
-import { AuthService } from './auth.service';
-import { UsersService } from '../users/users.service';
-import { DatabaseService } from '../../database/database.service';
-import { Role } from '../../common/constants/role.constant';
+import { AuthService } from '../../src/modules/auth/auth.service';
+import { UsersService } from '../../src/modules/users/users.service';
+import { DatabaseService } from '../../src/database/database.service';
+import { Role } from '../../src/common/constants/role.constant';
 
-describe('AuthService', () => {
+describe('AuthService (Unit)', () => {
   let authService: AuthService;
   let dbService: DatabaseService;
 

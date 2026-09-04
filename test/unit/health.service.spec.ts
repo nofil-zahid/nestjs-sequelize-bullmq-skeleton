@@ -1,10 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
-import { HealthService } from './health.service';
-import { DatabaseService } from '../database/database.service';
-import { RedisService } from '../redis/redis.service';
+import { HealthService } from '../../src/health/health.service';
+import { DatabaseService } from '../../src/database/database.service';
+import { RedisService } from '../../src/redis/redis.service';
 
-describe('HealthService', () => {
+describe('HealthService (Unit)', () => {
   let healthService: HealthService;
 
   beforeEach(async () => {
@@ -20,11 +20,7 @@ describe('HealthService', () => {
         {
           provide: DatabaseService,
           useValue: {
-            checkHealth: jest.fn().mockResolvedValue({
-              status: 'healthy',
-              userCount: 2,
-              jobCount: 0,
-            }),
+            checkHealth: jest.fn().mockResolvedValue({ status: 'healthy', userCount: 2, jobCount: 0 }),
           },
         },
         {

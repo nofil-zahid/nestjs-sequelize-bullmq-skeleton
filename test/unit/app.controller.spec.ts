@@ -2,10 +2,10 @@
 
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { AppController } from '../../src/app.controller';
+import { AppService } from '../../src/app.service';
 
-describe('AppController', () => {
+describe('AppController (Unit)', () => {
   let appController: AppController;
 
   beforeEach(async () => {

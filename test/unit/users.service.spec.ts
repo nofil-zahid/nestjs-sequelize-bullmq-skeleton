@@ -1,9 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { UsersService } from './users.service';
-import { DatabaseService } from '../../database/database.service';
-import { Role } from '../../common/constants/role.constant';
+import { UsersService } from '../../src/modules/users/users.service';
+import { DatabaseService } from '../../src/database/database.service';
+import { Role } from '../../src/common/constants/role.constant';
 
-describe('UsersService', () => {
+describe('UsersService (Unit)', () => {
   let usersService: UsersService;
   let dbService: DatabaseService;
 
