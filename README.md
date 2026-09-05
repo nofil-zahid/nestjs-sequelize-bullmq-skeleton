@@ -28,7 +28,24 @@
 ## Project setup
 
 ```bash
+# Using Makefile
+$ make setup
+
+# Or using npm
 $ npm install
+```
+
+## Quick Commands (Makefile)
+
+```bash
+$ make help           # List all available commands
+$ make dev            # Start development server with watch mode
+$ make docker:up      # Start Docker services in background (API, Postgres, Redis)
+$ make docker:db      # Start only Postgres & Redis in background
+$ make docker:down    # Stop Docker services
+$ make test           # Run unit tests
+$ make lint           # Run ESLint fix
+$ make format         # Format code with Prettier
 ```
 
 ## Compile and run the project
