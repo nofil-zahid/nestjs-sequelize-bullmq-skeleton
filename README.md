@@ -159,14 +159,40 @@ PostgreSQL is included in Docker Compose for local infrastructure, but the curre
 ## Project structure
 
 ```text
-src/
-  common/       Cross-cutting guards, filters, interceptors, pipes, and decorators
-  config/       Environment schema and application configuration
-  database/     Current data access abstraction and seed data
-  health/       Health endpoint and dependency checks
-  jobs/         Job API and background processing example
-  modules/
-    auth/       Authentication and token flows
-    users/      User management and role-protected routes
-  lib/redis/    Redis module integration
+src
+├───common
+│   ├───constants
+│   ├───decorators
+│   ├───exceptions
+│   ├───filters
+│   ├───guards
+│   ├───interceptor
+│   ├───interceptors
+│   ├───middleware
+│   ├───pipes
+│   └───types
+├───config
+├───database
+├───health
+├───jobs
+│   ├───dto
+│   ├───processors
+│   ├───queues
+│   ├───types
+│   └───workers
+├───lib
+│   ├───axios
+│   └───redis
+├───modules
+│   ├───auth
+│   │   ├───dto
+│   │   ├───strategies
+│   │   └───types
+│   └───users
+│       ├───dto
+│       └───types
+├───redis
+└───shared
+    ├───types
+    └───utils
 ```
