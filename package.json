@@ -1,10 +1,8 @@
 {
-  "name": "nest-boilerplate",
+  "name": "nestjs-sequelize-bullmq-skeleton",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
-  "private": true,
-  "license": "UNLICENSED",
+  "description": "Production-ready NestJS + TypeScript backend foundation with authentication, RBAC, Redis, background jobs, testing, and Docker",
+  "author": "Nofil Zahid",
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

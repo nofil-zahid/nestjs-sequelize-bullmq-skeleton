@@ -1,115 +1,172 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# NestJS Backend Foundation
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A modular NestJS and TypeScript backend foundation for APIs that need authentication, role-based access control, health checks, background jobs, Redis, validation, structured errors, logging, testing, and Docker-based local infrastructure.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+This repository is intended to be forked as a starting point for a real service. It includes working example modules rather than a domain-specific product implementation.
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- JWT authentication with register, login, refresh-token, and profile endpoints
+- Role-based authorization for `ADMIN`, `MANAGER`, and `USER` roles
+- User management with filtering, searching, pagination, and validation
+- Authenticated job enqueueing, status lookup, progress reporting, and retries
+- Health endpoint covering application, in-memory data, and Redis status
+- Global request logging, response formatting, exception handling, and Zod validation
+- Configurable environment variables validated at startup
+- Unit tests, end-to-end tests, coverage reporting, ESLint, Prettier, and Husky
+- Docker Compose services for the API, PostgreSQL, and Redis
 
-## Project setup
+## Technology
 
-```bash
-# Using Makefile
-$ make setup
+| Area | Choice |
+| --- | --- |
+| Runtime | Node.js 22 |
+| Framework | NestJS 11 |
+| Language | TypeScript 5 |
+| Authentication | Passport, JWT, bcryptjs |
+| Validation | Zod |
+| Cache | Redis 7 / ioredis |
+| Tests | Jest, Supertest |
+| Local infrastructure | Docker Compose |
 
-# Or using npm
-$ npm install
-```
+## Requirements
 
-## Quick Commands (Makefile)
+- Node.js 22 or later
+- npm
+- Docker Desktop and Docker Compose for containerized infrastructure
+- GNU Make for the `make` commands
 
-```bash
-$ make help           # List all available commands
-$ make dev            # Start development server with watch mode
-$ make docker:up      # Start Docker services in background (API, Postgres, Redis)
-$ make docker:db      # Start only Postgres & Redis in background
-$ make docker:down    # Stop Docker services
-$ make test           # Run unit tests
-$ make lint           # Run ESLint fix
-$ make format         # Format code with Prettier
-```
+## Getting started
 
-## Compile and run the project
+### Local Node.js setup
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+make setup
+make dev
 ```
 
-## Run tests
+The API is available at `http://localhost:5000/api` when the generated `.env` uses port `5000`.
+
+If you do not use Make:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cp .env.example .env
+npm install
+npm run start:dev
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Docker Compose setup
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+make setup
+make docker:up
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Useful Docker commands:
 
-## Resources
+```bash
+make docker:ps       # Show service status
+make docker:logs     # Follow service logs
+make docker:db       # Start only PostgreSQL and Redis
+make docker:down     # Stop containers and networks
+make docker:clean    # Stop containers and delete volumes
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+## Configuration
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Copy `.env.example` to `.env` before starting the application. The supported variables are:
 
-## Support
+| Variable | Default | Description |
+| --- | --- | --- |
+| `NODE_ENV` | `development` | `development`, `test`, or `production` |
+| `PORT` | `5000` | HTTP port; `.env.example` sets it to `5000` |
+| `JWT_SECRET` | development fallback | Signing secret; set a long random value outside local development |
+| `JWT_EXPIRES_IN` | `1d` | JWT lifetime, such as `15m` or `1d` |
+| `DATABASE_URL` | empty | Reserved database connection setting |
+| `REDIS_URL` | `redis://localhost:6379` | Redis connection URL |
+| `REDIS_HOST` | `localhost` | Redis host fallback |
+| `REDIS_PORT` | `6379` | Redis port fallback |
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Do not commit `.env` or production secrets. The application validates these values during startup.
 
-## Stay in touch
+## API overview
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+All routes use the `/api` prefix.
 
-## License
+| Method | Route | Access |
+| --- | --- | --- |
+| `GET` | `/` | Public service metadata |
+| `GET` | `/health` | Public health information |
+| `POST` | `/auth/register` | Public |
+| `POST` | `/auth/login` | Public |
+| `POST` | `/auth/refresh` | Public |
+| `GET` | `/auth/profile` | Bearer token |
+| `POST` | `/users` | Admin |
+| `GET` | `/users` | Admin or manager |
+| `GET` | `/users/:id` | Authenticated |
+| `PATCH` | `/users/:id` | Admin |
+| `DELETE` | `/users/:id` | Admin |
+| `POST` | `/jobs` | Bearer token |
+| `GET` | `/jobs` | Bearer token |
+| `GET` | `/jobs/:id` | Bearer token |
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Send authenticated requests with:
+
+```http
+Authorization: Bearer <access-token>
+```
+
+The development seed includes `admin@example.com` / `Admin123!` and `user@example.com` / `User123!`. Change or remove these credentials before exposing an environment outside local development.
+
+## Development commands
+
+| Command | Purpose |
+| --- | --- |
+| `make help` | List Make targets |
+| `make dev` | Run the API in watch mode |
+| `make build` | Build the production bundle |
+| `make start:prod` | Build and run the production bundle |
+| `make lint` | Run ESLint with auto-fix |
+| `make format` | Format source and test files |
+| `make test` | Run unit tests |
+| `make test:e2e` | Run end-to-end tests |
+| `make test:cov` | Run tests with coverage |
+| `make clean` | Remove `dist` and `coverage` |
+| `make clean:all` | Also remove `node_modules` |
+
+The equivalent npm commands are available in `package.json`.
+
+## Production considerations
+
+The Dockerfile uses a multi-stage Node.js 22 Alpine build and runs the compiled API as the non-root `node` user:
+
+```bash
+docker build -t nestjs-sequelize-bullmq-skeleton .
+docker run --env-file .env -p 5000:5000 nestjs-sequelize-bullmq-skeleton
+```
+
+Before deploying, make sure to:
+
+1. Set a strong, unique `JWT_SECRET` and production `NODE_ENV`.
+2. Restrict CORS to the actual frontend origins. The current default allows `http://localhost:5000`.
+3. Put TLS termination, rate limiting, secret management, and log collection in the deployment platform or reverse proxy.
+4. Replace the in-memory `DatabaseService` with a persistent PostgreSQL repository and add migrations.
+5. Replace the timer-based job processor with a durable queue and separate worker process if jobs must survive restarts or scale horizontally.
+6. Protect the health endpoint and service metadata if their operational details should not be public.
+
+PostgreSQL is included in Docker Compose for local infrastructure, but the current application stores users and jobs in memory. Redis is connected for cache/status integration; it does not make the in-memory records durable.
+
+## Project structure
+
+```text
+src/
+  common/       Cross-cutting guards, filters, interceptors, pipes, and decorators
+  config/       Environment schema and application configuration
+  database/     Current data access abstraction and seed data
+  health/       Health endpoint and dependency checks
+  jobs/         Job API and background processing example
+  modules/
+    auth/       Authentication and token flows
+    users/      User management and role-protected routes
+  lib/redis/    Redis module integration
+```
