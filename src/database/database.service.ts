@@ -1,4 +1,5 @@
-import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
+import { Injectable, OnModuleInit, Logger, Optional } from '@nestjs/common';
+import { Sequelize } from 'sequelize-typescript';
 import * as bcrypt from 'bcryptjs';
 import { Role } from '../common/constants/role.constant';
 import { UserStatus, JobStatus } from '../common/constants/status.constant';
@@ -37,7 +38,18 @@ export class DatabaseService implements OnModuleInit {
   private usersByEmail = new Map<string, string>(); // email (lower) -> id
   private jobs = new Map<string, JobRecord>();
 
+  constructor(@Optional() private readonly sequelize?: Sequelize) {}
+
   async onModuleInit() {
+    if (this.sequelize) {
+      try {
+        await this.sequelize.authenticate();
+        this.logger.log('Database connection authenticated successfully');
+      } catch (error) {
+        this.logger.error('Failed to authenticate database connection', error instanceof Error ? error.stack : String(error));
+      }
+    }
+
     await this.seedInitialData();
   }
 
