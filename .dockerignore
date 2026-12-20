@@ -3,6 +3,7 @@ dist
 coverage
 .git
 .gitignore
+.husky
 Dockerfile
 docker-compose.yml
 .env

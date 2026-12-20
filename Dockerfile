@@ -9,7 +9,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install all dependencies because we need devDependencies to build
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # Copy application source
 COPY . .
@@ -31,7 +31,7 @@ ENV NODE_ENV=production
 COPY package*.json ./
 
 # Install only production dependencies
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # Copy compiled application from builder
 COPY --from=builder /app/dist ./dist
@@ -39,6 +39,6 @@ COPY --from=builder /app/dist ./dist
 # Run as non-root user
 USER node
 
-EXPOSE 3000
+EXPOSE 5000
 
 CMD ["node", "dist/main.js"]
