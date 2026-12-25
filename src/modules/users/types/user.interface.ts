@@ -1,12 +1,14 @@
 import { Role } from '../../../common/constants/role.constant';
-import { UserStatus } from '../../../common/constants/status.constant';
 
 export interface UserResponse {
   id: string;
   email: string;
-  name: string;
+  fullName: string;
+  role: Role;
   roles: Role[];
-  status: UserStatus;
+  isEmailVerified: boolean;
+  isBlocked: boolean;
+  invitationAccepted: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
