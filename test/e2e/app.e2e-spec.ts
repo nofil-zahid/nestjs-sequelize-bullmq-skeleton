@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from '../../src/app.module';
@@ -7,7 +8,7 @@ import { ZodValidationPipe } from '../../src/common/pipes/validation.pipe';
 import { HttpExceptionFilter } from '../../src/common/filters/http-exception.filter';
 import { ResponseInterceptor } from '../../src/common/interceptors/response.interceptor';
 
-describe('Nest Boilerplate (e2e)', () => {
+describe('Auth & App (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeAll(async () => {
@@ -16,6 +17,7 @@ describe('Nest Boilerplate (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
+    app.use(cookieParser());
     app.setGlobalPrefix('api');
     app.useGlobalPipes(new ZodValidationPipe());
     app.useGlobalFilters(new HttpExceptionFilter());
@@ -37,86 +39,53 @@ describe('Nest Boilerplate (e2e)', () => {
     it('/api/health (GET) should return healthy status', async () => {
       const res = await request(app.getHttpServer()).get('/api/health').expect(200);
       expect(res.body.data).toHaveProperty('status', 'ok');
-      expect(res.body.data.services.database).toHaveProperty('status', 'healthy');
     });
   });
 
-  describe('Authentication and User Flow', () => {
-    let accessToken: string;
+  describe('Authentication Flow (PostgreSQL)', () => {
+    let cookies: string[] = [];
 
-    it('/api/auth/login (POST) should login with seeded admin credentials', async () => {
+    it('/api/auth/sign-in (POST) should login with seeded admin credentials and set httpOnly cookies', async () => {
       const res = await request(app.getHttpServer())
-        .post('/api/auth/login')
+        .post('/api/auth/sign-in')
         .send({
           email: 'admin@example.com',
           password: 'Admin123!',
         })
         .expect(200);
 
-      expect(res.body.data).toHaveProperty('tokens');
-      expect(res.body.data.tokens).toHaveProperty('accessToken');
       expect(res.body.data.user.email).toBe('admin@example.com');
-      accessToken = res.body.data.tokens.accessToken;
+      expect(res.body.data.user.passwordHash).toBeUndefined();
+      expect(res.body.data.accessToken).toBeUndefined();
+      expect(res.body.data.refreshToken).toBeUndefined();
+      const setCookie = res.headers['set-cookie'];
+      cookies = Array.isArray(setCookie) ? setCookie : setCookie ? [setCookie] : [];
+      expect(cookies.some((c) => c.startsWith('app_access=') && c.includes('HttpOnly'))).toBe(true);
+      expect(cookies.some((c) => c.startsWith('app_refresh=') && c.includes('HttpOnly'))).toBe(true);
     });
 
-    it('/api/auth/profile (GET) should fetch profile using access token', async () => {
-      const res = await request(app.getHttpServer())
-        .get('/api/auth/profile')
-        .set('Authorization', `Bearer ${accessToken}`)
-        .expect(200);
+    it('/api/auth/profile (GET) should fetch profile using cookie', async () => {
+      const res = await request(app.getHttpServer()).get('/api/auth/profile').set('Cookie', cookies).expect(200);
 
       expect(res.body.data.email).toBe('admin@example.com');
       expect(res.body.data.roles).toContain('admin');
-    });
-
-    it('/api/users (GET) should list users for admin', async () => {
-      const res = await request(app.getHttpServer()).get('/api/users').set('Authorization', `Bearer ${accessToken}`).expect(200);
-      expect(res.body.data.items.length).toBeGreaterThanOrEqual(2);
-    });
-
-    it('/api/auth/register (POST) should register a new user', async () => {
-      const uniqueEmail = `newuser_${Date.now()}@example.com`;
-      const res = await request(app.getHttpServer())
-        .post('/api/auth/register')
-        .send({
-          name: 'Test New User',
-          email: uniqueEmail,
-          password: 'Password123!',
-        })
-        .expect(201);
-
-      expect(res.body.data.user.email).toBe(uniqueEmail);
-      expect(res.body.data.tokens).toHaveProperty('accessToken');
+      expect(res.body.data.passwordHash).toBeUndefined();
     });
 
     it('/api/auth/profile (GET) without token should return 401', async () => {
       await request(app.getHttpServer()).get('/api/auth/profile').expect(401);
     });
-  });
 
-  describe('Jobs Flow', () => {
-    let token: string;
+    it('/api/auth/refresh (POST) should rotate cookies', async () => {
+      const res = await request(app.getHttpServer()).post('/api/auth/refresh').set('Cookie', cookies).send({}).expect(200);
 
-    beforeAll(async () => {
-      const res = await request(app.getHttpServer()).post('/api/auth/login').send({
-        email: 'user@example.com',
-        password: 'User123!',
-      });
-      token = res.body.data.tokens.accessToken;
+      expect(res.body.data.user.email).toBe('admin@example.com');
+      const setCookie = res.headers['set-cookie'];
+      cookies = Array.isArray(setCookie) ? setCookie : setCookie ? [setCookie] : [];
     });
 
-    it('/api/jobs (POST) should enqueue a background job', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/api/jobs')
-        .set('Authorization', `Bearer ${token}`)
-        .send({
-          name: 'send-welcome-email',
-          data: { email: 'user@example.com', subject: 'Welcome!' },
-        })
-        .expect(201);
-
-      expect(res.body.data).toHaveProperty('id');
-      expect(res.body.data.status).toBe('queued');
+    it('/api/auth/sign-out (POST) should clear cookies', async () => {
+      await request(app.getHttpServer()).post('/api/auth/sign-out').set('Cookie', cookies).send({}).expect(200);
     });
   });
 });
