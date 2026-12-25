@@ -27,6 +27,13 @@ export interface SmtpConfig {
   from: string;
 }
 
+export type EmailProviderType = 'smtp' | 'brevo';
+
+export interface EmailConfig {
+  provider: EmailProviderType;
+  brevoApiKey: string;
+}
+
 export interface AppConfig {
   nodeEnv: string;
   port: number;
@@ -39,6 +46,8 @@ export interface AppConfig {
   authCookies: AuthCookiesConfig;
   frontendUrl: string;
   corsOrigins: string[];
+  workersEnabled: boolean;
+  email: EmailConfig;
   smtp: SmtpConfig;
   databaseUrl: string;
   database: DatabaseConfig;
@@ -74,6 +83,11 @@ export default (): AppConfig => {
     },
     frontendUrl: parsedEnv.FRONTEND_URL.replace(/\/+$/, ''),
     corsOrigins,
+    workersEnabled: parsedEnv.WORKERS_ENABLED,
+    email: {
+      provider: parsedEnv.EMAIL_PROVIDER,
+      brevoApiKey: parsedEnv.BREVO_API_KEY.trim(),
+    },
     smtp: {
       host: parsedEnv.SMTP_HOST.trim(),
       port: parsedEnv.SMTP_PORT,

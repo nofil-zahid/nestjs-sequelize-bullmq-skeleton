@@ -22,6 +22,13 @@ export const envSchema = z
     AUTH_COOKIE_REFRESH_NAME: z.string().default('app_refresh'),
     FRONTEND_URL: z.string().default('http://localhost:3000'),
     CORS_ORIGINS: z.string().optional().default(''),
+    WORKERS_ENABLED: z
+      .enum(['true', 'false'])
+      .optional()
+      .default('true')
+      .transform((val) => val !== 'false'),
+    EMAIL_PROVIDER: z.enum(['smtp', 'brevo']).optional().default('smtp'),
+    BREVO_API_KEY: z.string().optional().default(''),
     SMTP_HOST: z.string().optional().default(''),
     SMTP_PORT: z.coerce.number().optional().default(587),
     SMTP_SECURE: z.string().optional().default('false'),
