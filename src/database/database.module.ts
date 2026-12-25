@@ -71,6 +71,7 @@ function buildConnectionFields(dbConfig: DatabaseConfig): {
         };
       },
     }),
+    SequelizeModule.forFeature(models),
   ],
   providers: [DatabaseService],
   exports: [DatabaseService, SequelizeModule],

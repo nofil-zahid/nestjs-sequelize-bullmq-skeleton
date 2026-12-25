@@ -4,8 +4,9 @@ import { Role } from '../constants/role.constant';
 export interface AuthenticatedUser {
   id: string;
   email: string;
+  role: Role;
   roles: Role[];
-  name?: string;
+  fullName: string;
   [key: string]: any;
 }
 

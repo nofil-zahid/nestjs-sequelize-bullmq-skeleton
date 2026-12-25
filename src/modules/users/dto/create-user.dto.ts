@@ -1,20 +1,22 @@
 import { z } from 'zod';
 import { Role } from '../../../common/constants/role.constant';
-import { UserStatus } from '../../../common/constants/status.constant';
+import { newPasswordSchema } from '../../../common/utils/password';
 
 export const createUserSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  name: z.string().min(1, 'Name is required'),
-  roles: z.array(z.nativeEnum(Role)).optional().default([Role.USER]),
-  status: z.nativeEnum(UserStatus).optional().default(UserStatus.ACTIVE),
+  email: z.email('Invalid email address'),
+  password: newPasswordSchema,
+  fullName: z.string().trim().min(1, 'Full name is required').max(255),
+  role: z.nativeEnum(Role).optional().default(Role.USER),
+  isEmailVerified: z.boolean().optional().default(false),
+  isBlocked: z.boolean().optional().default(false),
 });
 
 export class CreateUserDto {
   static schema = createUserSchema;
   email!: string;
   password!: string;
-  name!: string;
-  roles?: Role[];
-  status?: UserStatus;
+  fullName!: string;
+  role?: Role;
+  isEmailVerified?: boolean;
+  isBlocked?: boolean;
 }

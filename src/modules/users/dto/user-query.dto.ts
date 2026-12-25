@@ -1,10 +1,12 @@
 import { z } from 'zod';
 import { Role } from '../../../common/constants/role.constant';
-import { UserStatus } from '../../../common/constants/status.constant';
 
 export const userQuerySchema = z.object({
   role: z.nativeEnum(Role).optional(),
-  status: z.nativeEnum(UserStatus).optional(),
+  isBlocked: z
+    .enum(['true', 'false'])
+    .transform((v) => v === 'true')
+    .optional(),
   search: z.string().optional(),
   page: z.coerce.number().min(1).optional().default(1),
   limit: z.coerce.number().min(1).max(100).optional().default(10),
@@ -13,7 +15,7 @@ export const userQuerySchema = z.object({
 export class UserQueryDto {
   static schema = userQuerySchema;
   role?: Role;
-  status?: UserStatus;
+  isBlocked?: boolean;
   search?: string;
   page?: number;
   limit?: number;
